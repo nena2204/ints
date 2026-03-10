@@ -1,7 +1,8 @@
 using EventsManagement.Domain.Common;
 using EventsManagement.Domain.Enums;
+using IsAuds.Domain.Models;
 
-namespace EventsManagement.Domain.Models;
+namespace IsAuds.Domain.Models;
 
 public class Event : BaseEntity
 {
@@ -13,13 +14,8 @@ public class Event : BaseEntity
     public string? ImageUrl { get; set; }
 
     public Guid VenueId { get; set; }
-    public virtual Venue Venue { get; set; } = null!;
+    public Venue Venue { get; set; } = null!;
     
     public string UserId { get; set; }
-    public virtual EventsAppUser User { get; set; } = null!;
-    
-    public virtual ICollection<EventSectionPricing> SectionPricings { get; set; } = new List<EventSectionPricing>();
-    public virtual ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
-    public virtual ICollection<SeatReservation> SeatReservations { get; set; } = new List<SeatReservation>();
-    public virtual ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
+    public EventsAppUser User { get; set; } = null!;
 }

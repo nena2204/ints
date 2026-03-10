@@ -1,4 +1,4 @@
-﻿using EventsManagement.Domain.Models;
+﻿using IsAuds.Domain.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 

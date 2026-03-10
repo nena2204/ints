@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 
-namespace EventsManagement.Domain.Models;
+namespace IsAuds.Domain.Models;
 
 public class EventsAppUser : IdentityUser
 {

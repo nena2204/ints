@@ -1,6 +1,6 @@
 using EventsManagement.Domain.Common;
 
-namespace EventsManagement.Domain.Models;
+namespace IsAuds.Domain.Models;
 
 public class Section : BaseEntity
 {
@@ -8,9 +8,6 @@ public class Section : BaseEntity
     public int Capacity { get; set; }
 
     public Guid VenueId { get; set; }
-    public virtual Venue Venue { get; set; } = null!;
+    public Venue Venue { get; set; } = null!;
     
-    public virtual ICollection<Seat> Seats { get; set; } = new List<Seat>();
-    public virtual ICollection<EventSectionPricing> EventSectionPricings { get; set; } 
-        = new List<EventSectionPricing>();
 }

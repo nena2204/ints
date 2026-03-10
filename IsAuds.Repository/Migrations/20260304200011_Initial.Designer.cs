@@ -25,7 +25,7 @@ namespace IsAuds.Repository.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Event", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Event", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -66,7 +66,7 @@ namespace IsAuds.Repository.Migrations
                     b.ToTable("Events");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.EventSectionPricing", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.EventSectionPricing", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -108,7 +108,7 @@ namespace IsAuds.Repository.Migrations
                     b.ToTable("EventSectionPricings");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Reservation", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Reservation", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -153,7 +153,7 @@ namespace IsAuds.Repository.Migrations
                     b.ToTable("Reservations");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Seat", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Seat", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -182,7 +182,7 @@ namespace IsAuds.Repository.Migrations
                     b.ToTable("Seats");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.SeatReservation", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.SeatReservation", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -222,7 +222,7 @@ namespace IsAuds.Repository.Migrations
                     b.ToTable("SeatReservations");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Section", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Section", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -245,7 +245,7 @@ namespace IsAuds.Repository.Migrations
                     b.ToTable("Sections");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Ticket", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Ticket", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -297,7 +297,7 @@ namespace IsAuds.Repository.Migrations
                     b.ToTable("Tickets");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Venue", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Venue", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -541,7 +541,7 @@ namespace IsAuds.Repository.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.EventsAppUser", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.EventsAppUser", b =>
                 {
                     b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityUser");
 
@@ -556,15 +556,15 @@ namespace IsAuds.Repository.Migrations
                     b.HasDiscriminator().HasValue("EventsAppUser");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Event", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Event", b =>
                 {
-                    b.HasOne("EventsManagement.Domain.Models.EventsAppUser", "User")
+                    b.HasOne("IsAuds.Domain.Models.EventsAppUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("EventsManagement.Domain.Models.Venue", "Venue")
+                    b.HasOne("IsAuds.Domain.Models.Venue", "Venue")
                         .WithMany("Events")
                         .HasForeignKey("VenueId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -575,15 +575,15 @@ namespace IsAuds.Repository.Migrations
                     b.Navigation("Venue");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.EventSectionPricing", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.EventSectionPricing", b =>
                 {
-                    b.HasOne("EventsManagement.Domain.Models.Event", "Event")
+                    b.HasOne("IsAuds.Domain.Models.Event", "Event")
                         .WithMany("SectionPricings")
                         .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("EventsManagement.Domain.Models.Section", "Section")
+                    b.HasOne("IsAuds.Domain.Models.Section", "Section")
                         .WithMany("EventSectionPricings")
                         .HasForeignKey("SectionId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -594,15 +594,15 @@ namespace IsAuds.Repository.Migrations
                     b.Navigation("Section");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Reservation", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Reservation", b =>
                 {
-                    b.HasOne("EventsManagement.Domain.Models.Event", "Event")
+                    b.HasOne("IsAuds.Domain.Models.Event", "Event")
                         .WithMany("Reservations")
                         .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("EventsManagement.Domain.Models.EventsAppUser", "User")
+                    b.HasOne("IsAuds.Domain.Models.EventsAppUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -613,9 +613,9 @@ namespace IsAuds.Repository.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Seat", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Seat", b =>
                 {
-                    b.HasOne("EventsManagement.Domain.Models.Section", "Section")
+                    b.HasOne("IsAuds.Domain.Models.Section", "Section")
                         .WithMany("Seats")
                         .HasForeignKey("SectionId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -624,21 +624,21 @@ namespace IsAuds.Repository.Migrations
                     b.Navigation("Section");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.SeatReservation", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.SeatReservation", b =>
                 {
-                    b.HasOne("EventsManagement.Domain.Models.Event", "Event")
+                    b.HasOne("IsAuds.Domain.Models.Event", "Event")
                         .WithMany("SeatReservations")
                         .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("EventsManagement.Domain.Models.Reservation", "Reservation")
+                    b.HasOne("IsAuds.Domain.Models.Reservation", "Reservation")
                         .WithMany("SeatReservations")
                         .HasForeignKey("ReservationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("EventsManagement.Domain.Models.Seat", "Seat")
+                    b.HasOne("IsAuds.Domain.Models.Seat", "Seat")
                         .WithMany("SeatReservations")
                         .HasForeignKey("SeatId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -651,9 +651,9 @@ namespace IsAuds.Repository.Migrations
                     b.Navigation("Seat");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Section", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Section", b =>
                 {
-                    b.HasOne("EventsManagement.Domain.Models.Venue", "Venue")
+                    b.HasOne("IsAuds.Domain.Models.Venue", "Venue")
                         .WithMany("Sections")
                         .HasForeignKey("VenueId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -662,21 +662,21 @@ namespace IsAuds.Repository.Migrations
                     b.Navigation("Venue");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Ticket", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Ticket", b =>
                 {
-                    b.HasOne("EventsManagement.Domain.Models.Event", "Event")
+                    b.HasOne("IsAuds.Domain.Models.Event", "Event")
                         .WithMany("Tickets")
                         .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("EventsManagement.Domain.Models.SeatReservation", "SeatReservation")
+                    b.HasOne("IsAuds.Domain.Models.SeatReservation", "SeatReservation")
                         .WithOne("Ticket")
-                        .HasForeignKey("EventsManagement.Domain.Models.Ticket", "SeatReservationId")
+                        .HasForeignKey("IsAuds.Domain.Models.Ticket", "SeatReservationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("EventsManagement.Domain.Models.EventsAppUser", "User")
+                    b.HasOne("IsAuds.Domain.Models.EventsAppUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -740,7 +740,7 @@ namespace IsAuds.Repository.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Event", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Event", b =>
                 {
                     b.Navigation("Reservations");
 
@@ -751,29 +751,29 @@ namespace IsAuds.Repository.Migrations
                     b.Navigation("Tickets");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Reservation", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Reservation", b =>
                 {
                     b.Navigation("SeatReservations");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Seat", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Seat", b =>
                 {
                     b.Navigation("SeatReservations");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.SeatReservation", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.SeatReservation", b =>
                 {
                     b.Navigation("Ticket");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Section", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Section", b =>
                 {
                     b.Navigation("EventSectionPricings");
 
                     b.Navigation("Seats");
                 });
 
-            modelBuilder.Entity("EventsManagement.Domain.Models.Venue", b =>
+            modelBuilder.Entity("IsAuds.Domain.Models.Venue", b =>
                 {
                     b.Navigation("Events");
 
