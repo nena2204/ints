@@ -1,5 +1,7 @@
+using EvolveDb;
 using IsAuds.Repository;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,7 +17,29 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
+try
+{
+    using var cnx = new SqlConnection(connectionString);
+
+    var evolve = new Evolve(cnx, msg => Console.WriteLine(msg))
+    {
+        Locations = new[] { "Database/Migrations" },
+        IsEraseDisabled = true,
+        OutOfOrder = true
+    };
+
+    evolve.Migrate();
+}
+catch (Exception ex)
+{
+    Console.WriteLine("Migration failed");
+    Console.WriteLine(ex);
+    throw;
+}
+
 var app = builder.Build();
+
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
