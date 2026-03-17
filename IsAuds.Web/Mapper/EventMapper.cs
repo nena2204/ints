@@ -42,4 +42,10 @@ public class EventMapper
         var result = await _eventService.UpdateAsync(id, dto);
         return result.ToResponse();
     }
+
+    public async Task<EventResponse> DeleteAsync(Guid id)
+    {
+        var resut = await _eventService.DeleteAsync(id);
+        return resut?.ToResponse();
+    }
 }

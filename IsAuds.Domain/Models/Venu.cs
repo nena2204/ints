@@ -10,4 +10,6 @@ public class Venue : BaseEntity
     public string Country { get; set; }
     public string? ZipCode { get; set; }
     public int TotalCapacity { get; set; }
+    
+    public virtual ICollection<Event> Events { get; set; } = new List<Event>();
 }

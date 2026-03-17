@@ -17,7 +17,7 @@ public class EventService : IEventService
     public async Task<List<Event>> GetAllAsync()
     {
         var result = await _repository.GetAllAsync(x => x);
-        return result.ToList();
+        return result.Take(10).ToList();
     }
 
     public async Task<Event?> GetByIdAsync(Guid id)

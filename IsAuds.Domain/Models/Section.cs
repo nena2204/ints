@@ -8,6 +8,5 @@ public class Section : BaseEntity
     public int Capacity { get; set; }
 
     public Guid VenueId { get; set; }
-    public Venue Venue { get; set; } = null!;
-    
+    public virtual Venue Venue { get; set; } = null!;
 }

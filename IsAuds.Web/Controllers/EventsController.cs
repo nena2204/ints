@@ -1,5 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
+using IsAuds.Domain.Dto;
 using IsAuds.Web.Mapper;
+using IsAuds.Web.Request;
 using IsAuds.Web.Response;
 using Microsoft.AspNetCore.Mvc;
 
@@ -32,5 +34,26 @@ public class EventsController : ControllerBase
         }
         
         return Ok(result);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Insert([FromBody] EventRequest eventRequest)
+    {
+        var result = await _eventMapper.InsertAsync(eventRequest);
+        return Ok(result);
+    }
+
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] EventRequest eventRequest)
+    {
+        var result = await _eventMapper.UpdateAsync(id, eventRequest);
+        return Ok(result);
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete([FromRoute] Guid id)
+    {
+        var result = await _eventMapper.DeleteAsync(id);
+        return Ok(result); 
     }
 }
