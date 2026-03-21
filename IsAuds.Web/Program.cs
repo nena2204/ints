@@ -50,7 +50,7 @@ builder.Services.AddScoped<IVenueService, VenueService>();
 
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 
-
+ 
 builder.Services.AddScoped<EventMapper>();
 
 var jwtSettings = builder.Configuration.GetSection("Jwt");

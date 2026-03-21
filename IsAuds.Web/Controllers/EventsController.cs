@@ -56,4 +56,10 @@ public class EventsController : ControllerBase
         var result = await _eventMapper.DeleteAsync(id);
         return Ok(result); 
     }
+    
+    [HttpGet("paged")]
+    public async Task<PaginatedResponse<EventResponse>> Paged([FromQuery] PaginateRequest request)
+    {
+        return await _eventMapper.PaginatedGetAllAsync(request);
+    }
 }

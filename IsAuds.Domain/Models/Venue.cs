@@ -12,4 +12,5 @@ public class Venue : BaseEntity
     public int TotalCapacity { get; set; }
     
     public virtual ICollection<Event> Events { get; set; } = new List<Event>();
+    public virtual ICollection<Section> Sections { get; set; } = new List<Section>();
 }

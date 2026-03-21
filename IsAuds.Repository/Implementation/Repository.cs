@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using EventsManagement.Domain.Common;
+using IsAuds.Domain.Dto;
 using IsAuds.Repository;
 using IsAuds.Repository.Interface;
 using Microsoft.EntityFrameworkCore;
@@ -94,6 +95,60 @@ public class Repository<T> : IRepository<T> where T : BaseEntity
             }
 
             return await query.Select(selector).ToListAsync();
+        }
+        
+        public async Task<PaginatedResult<E>> GetAllPagedAsync<E>(
+            Expression<Func<T, E>> selector,
+            int pageNumber,
+            int pageSize,
+            Expression<Func<T, bool>>? predicate = null,
+            Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
+            Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
+            bool asNoTracking = false
+        )
+        {
+            IQueryable<T> query = entites;
+
+            if (asNoTracking)
+            {
+                query = query.AsNoTracking();
+            }
+
+            if (include != null)
+            {
+                query = include(query);
+            }
+
+            if (predicate != null)
+            {
+                query = query.Where(predicate);
+            }
+
+            if (orderBy != null)
+            {
+                query = orderBy(query);
+            }
+
+            IQueryable<E> projectedQuery = query.Select(selector);
+            
+            var totalCount = await projectedQuery.CountAsync();
+            
+
+            var items = await projectedQuery
+                .Skip(pageNumber * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            var totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+            return new PaginatedResult<E>
+            {
+                Items = items,
+                TotalCount = totalCount,
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                TotalPages = totalPages
+            };
         }
 
     }

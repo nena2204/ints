@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using EventsManagement.Domain.Common;
+using IsAuds.Domain.Dto;
 using Microsoft.EntityFrameworkCore.Query;
 
 namespace IsAuds.Repository.Interface;
@@ -19,4 +20,13 @@ public interface IRepository<T> where T : BaseEntity
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
         Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null);
+    
+    public Task<PaginatedResult<E>> GetAllPagedAsync<E>(
+        Expression<Func<T, E>> selector,
+        int pageNumber,
+        int pageSize,
+        Expression<Func<T, bool>>? predicate = null,
+        Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
+        Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
+        bool asNoTracking = false);
 }
