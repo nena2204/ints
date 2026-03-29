@@ -16,4 +16,6 @@ public interface IEventService
     // Get all events with included eventpricing, section and venue;
     Task<List<Event>> GetAllEventsAsyncWithEventPricingWothoutInclude();
     Task<List<Event>> GetAllEventsAsyncWithEventPricingUsingInclude();
+    public Task<Event> UploadImageById(Guid eventId, string fileName, string contentType, int size, byte[] data);
+    public Task<Event> UpdateImagePathByIdAsync(Guid eventId, string path);
 }

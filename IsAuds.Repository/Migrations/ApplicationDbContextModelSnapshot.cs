@@ -17,7 +17,10 @@ namespace IsAuds.Repository.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.0")
+                .HasAnnotation("ProductVersion", "10.0.4")
+                .HasAnnotation("Proxies:ChangeTracking", false)
+                .HasAnnotation("Proxies:CheckEquality", false)
+                .HasAnnotation("Proxies:LazyLoading", true)
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -34,6 +37,9 @@ namespace IsAuds.Repository.Migrations
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<Guid>("EventImageId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
 
@@ -48,19 +54,46 @@ namespace IsAuds.Repository.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("UserId")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<Guid>("VenueId")
+                    b.Property<Guid?>("VenueId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("EventImageId");
 
                     b.HasIndex("UserId");
 
                     b.HasIndex("VenueId");
 
                     b.ToTable("Events");
+                });
+
+            modelBuilder.Entity("IsAuds.Domain.Models.EventImage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Data")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<long>("Size")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EventImage");
                 });
 
             modelBuilder.Entity("IsAuds.Domain.Models.EventSectionPricing", b =>
@@ -481,12 +514,10 @@ namespace IsAuds.Repository.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
                     b.Property<string>("LoginProvider")
-                        .HasMaxLength(128)
-                        .HasColumnType("nvarchar(128)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("ProviderKey")
-                        .HasMaxLength(128)
-                        .HasColumnType("nvarchar(128)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("ProviderDisplayName")
                         .HasColumnType("nvarchar(max)");
@@ -523,12 +554,10 @@ namespace IsAuds.Repository.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("LoginProvider")
-                        .HasMaxLength(128)
-                        .HasColumnType("nvarchar(128)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Name")
-                        .HasMaxLength(128)
-                        .HasColumnType("nvarchar(128)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Value")
                         .HasColumnType("nvarchar(max)");
@@ -555,17 +584,21 @@ namespace IsAuds.Repository.Migrations
 
             modelBuilder.Entity("IsAuds.Domain.Models.Event", b =>
                 {
-                    b.HasOne("IsAuds.Domain.Models.EventsAppUser", "User")
+                    b.HasOne("IsAuds.Domain.Models.EventImage", "Image")
                         .WithMany()
-                        .HasForeignKey("UserId")
+                        .HasForeignKey("EventImageId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("IsAuds.Domain.Models.EventsAppUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
                     b.HasOne("IsAuds.Domain.Models.Venue", "Venue")
                         .WithMany("Events")
-                        .HasForeignKey("VenueId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("VenueId");
+
+                    b.Navigation("Image");
 
                     b.Navigation("User");
 
@@ -581,7 +614,7 @@ namespace IsAuds.Repository.Migrations
                         .IsRequired();
 
                     b.HasOne("IsAuds.Domain.Models.Section", "Section")
-                        .WithMany("EventSectionPricings")
+                        .WithMany()
                         .HasForeignKey("SectionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -613,7 +646,7 @@ namespace IsAuds.Repository.Migrations
             modelBuilder.Entity("IsAuds.Domain.Models.Seat", b =>
                 {
                     b.HasOne("IsAuds.Domain.Models.Section", "Section")
-                        .WithMany("Seats")
+                        .WithMany()
                         .HasForeignKey("SectionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -761,13 +794,6 @@ namespace IsAuds.Repository.Migrations
             modelBuilder.Entity("IsAuds.Domain.Models.SeatReservation", b =>
                 {
                     b.Navigation("Ticket");
-                });
-
-            modelBuilder.Entity("IsAuds.Domain.Models.Section", b =>
-                {
-                    b.Navigation("EventSectionPricings");
-
-                    b.Navigation("Seats");
                 });
 
             modelBuilder.Entity("IsAuds.Domain.Models.Venue", b =>

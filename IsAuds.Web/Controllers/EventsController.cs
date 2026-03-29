@@ -3,6 +3,7 @@ using IsAuds.Domain.Dto;
 using IsAuds.Web.Mapper;
 using IsAuds.Web.Request;
 using IsAuds.Web.Response;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IsAuds.Web.Controllers;
@@ -61,5 +62,19 @@ public class EventsController : ControllerBase
     public async Task<PaginatedResponse<EventResponse>> Paged([FromQuery] PaginateRequest request)
     {
         return await _eventMapper.PaginatedGetAllAsync(request);
+    }
+
+    [HttpPost("upload-image/{eventId}")]
+    public async Task<IActionResult> UploadImageByIdAsync([FromRoute] Guid eventId, [FromForm] IFormFile file)
+    {
+        var result = await _eventMapper.UploadImageByIdAsync(eventId, file);
+        return Ok(result);
+    }
+    
+    [HttpPost("upload-image-fs/{eventId}")]
+    public async Task<IActionResult> UploadImageByIdInFileSystemAsync([FromRoute] Guid eventId, [FromForm] IFormFile file)
+    {
+        var result = await _eventMapper.UploadImageByIdInFileSystemAsync(eventId, file);
+        return Ok(result);
     }
 }
