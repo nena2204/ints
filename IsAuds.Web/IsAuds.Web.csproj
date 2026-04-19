@@ -8,25 +8,31 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="EFCore.BulkExtensions.SqlServer" Version="10.0.1" />
         <PackageReference Include="Evolve" Version="3.2.0" />
+
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.4" />
-        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.0"/>
-        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.0"/>
-        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.0"/>
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.4" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.4" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.4" />
+
         <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="10.0.4" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.0"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.0"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.4" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.4" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.4" />
+        <PackageReference Include="Quartz" Version="3.18.0" />
+        <PackageReference Include="Quartz.Extensions.DependencyInjection" Version="3.18.0" />
+        <PackageReference Include="Quartz.Extensions.Hosting" Version="3.18.0" />
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\IsAuds.Domain\IsAuds.Domain.csproj" />
-      <ProjectReference Include="..\IsAuds.Repository\IsAuds.Repository.csproj" />
-      <ProjectReference Include="..\IsAuds.Service\IsAuds.Service.csproj" />
+        <ProjectReference Include="..\IsAuds.Domain\IsAuds.Domain.csproj" />
+        <ProjectReference Include="..\IsAuds.Repository\IsAuds.Repository.csproj" />
+        <ProjectReference Include="..\IsAuds.Service\IsAuds.Service.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Data\" />
+        <Folder Include="Data\" />
     </ItemGroup>
 
 </Project>

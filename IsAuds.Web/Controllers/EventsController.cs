@@ -1,5 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using IsAuds.Domain.Dto;
+using IsAuds.Domain.Models;
+using IsAuds.Repository;
 using IsAuds.Web.Mapper;
 using IsAuds.Web.Request;
 using IsAuds.Web.Response;
@@ -13,10 +15,12 @@ namespace IsAuds.Web.Controllers;
 public class EventsController : ControllerBase
 {
     public readonly EventMapper _eventMapper;
+    public ApplicationDbContext _context;
 
-    public EventsController(EventMapper eventMapper)
+    public EventsController(EventMapper eventMapper, ApplicationDbContext context)
     {
         _eventMapper = eventMapper;
+        _context = context;
     }
 
     [HttpGet]

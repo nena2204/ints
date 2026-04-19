@@ -1,17 +1,20 @@
 using System.Text;
-using EventsManagement.Repository.Implementation;
+using EventsManagement.Web.Extensions;
 using EvolveDb;
+using IsAuds.Domain.Models;
 using IsAuds.Repository;
+using IsAuds.Repository.Implementation;
 using IsAuds.Repository.Interface;
 using IsAuds.Service.Implentation;
 using IsAuds.Service.Interface;
-using IsAuds.Web.Interceptor;
+using IsAuds.Service.Jobs;
 using IsAuds.Web.Mapper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Quartz;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,10 +24,15 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<ApplicationDbContext>((sp, options) =>
     {
         options.UseSqlServer(connectionString);
-        options.UseLazyLoadingProxies();
-        sp.GetService<AuditInterceptor>();
+        options.AddInterceptors(sp.GetRequiredService<AuditInterceptor>());
     }
     );
+
+builder.Services.AddDbContext<LegacyApplicationDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration
+            .GetConnectionString("LegacyVenueDb")));
+
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddControllersWithViews();
@@ -43,15 +51,39 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 builder.Services.AddRazorPages();
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+builder.Services.AddScoped<IVenueRepository, VenueRepository>();
+builder.Services.AddScoped<ILegacyVenueRepository, LegacyVenueRepository>();
 
 builder.Services.AddScoped<IEventService, EventService>();
+builder.Services.AddScoped<AuditInterceptor>();
 builder.Services.AddScoped<IVenueService, VenueService>();
+builder.Services.AddScoped<ReservationMapper>();
+builder.Services.AddScoped<IReservationService, ReservationService>();
 builder.Services.AddScoped<IFileUploadService, FileUploadService>();
+builder.Services.AddScoped<VenueEtlService>();
 
+
+builder.Services.AddHostedService<ReservationCleanupBackgroundService>();
+builder.Services.AddHostedService<LegacyDbEtlBackgroundService>();
 
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 
- 
+builder.Services.AddQuartzHostedService();
+
+builder.Services.AddQuartz(options =>
+{
+    var jobKey = new JobKey("reservation-cleanup", "maintenance");
+    options.AddJob<QuartzReservationCleanupJob>(o => o.WithIdentity(jobKey));
+
+    options.AddTrigger(o =>
+    {
+        o.ForJob(jobKey).WithIdentity("reservation-cleanup-trigger")
+            .WithCronSchedule("0 0/1 * * * ?")
+            .WithDescription("Expires unpaid reservations");
+    });
+});
+
+
 builder.Services.AddScoped<EventMapper>();
 
 var jwtSettings = builder.Configuration.GetSection("Jwt");
@@ -79,6 +111,7 @@ builder.Services.AddAuthentication(options =>
     });
 
 
+/*
 try
 {
     using var cnx = new SqlConnection(connectionString);
@@ -97,7 +130,7 @@ catch (Exception ex)
     Console.WriteLine("Migration failed");
     Console.WriteLine(ex);
     throw;
-}
+}*/
 
 var app = builder.Build();
 
