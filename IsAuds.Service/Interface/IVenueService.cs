@@ -14,4 +14,6 @@ public interface IVenueService
         string city, string country, string? zipCode, int totalCapacity);
 
     Task<Venue> DeleteByIdAsync(Guid id);
+    
+    Task<Venue?> GetByNameAndCityAsync(string name, string city);
 }

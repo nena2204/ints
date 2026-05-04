@@ -71,10 +71,11 @@ public class Repository<T> : IRepository<T> where T : BaseEntity
             return await query.Select(selector).FirstOrDefaultAsync();
         }
 
-        public async Task<IEnumerable<E>> GetAllAsync<E>(Expression<Func<T, E>> selector = null,
+        public async Task<IEnumerable<E>> GetAllAsync<E>(Expression<Func<T, E>> selector,
             Expression<Func<T, bool>>? predicate = null,
             Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-            Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null)
+            Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
+            int? take = null)
         {
             IQueryable<T> query = entites;
 
@@ -92,13 +93,14 @@ public class Repository<T> : IRepository<T> where T : BaseEntity
             {
                 orderBy(query);
             }
-
-            if (selector != null)
+            
+            if (take.HasValue)
             {
-                return await query.Select(selector).ToListAsync();
+                query = query.Take(take.Value);
             }
 
-            return (IEnumerable<E>)await query.ToListAsync();
+
+            return await query.Select(selector).ToListAsync();
         }
         
         public async Task<PaginatedResult<E>> GetAllPagedAsync<E>(

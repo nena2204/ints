@@ -7,7 +7,7 @@ namespace IsAuds.Web.Extensions;
 
 public static class EventsExtensions
 {
-    public static EventResponse? ToResponse(this Event e)
+    public static EventResponse? ToResponse(this Event e, EventWeatherDto? weatherDto = null)
     {
         return new EventResponse(
             e.Title,
@@ -17,7 +17,8 @@ public static class EventsExtensions
             e.EndDate,
             e.Venue?.Name,
             e.Venue?.City,
-            e.Venue?.Country
+            e.Venue?.Country,
+            weatherDto
         );
     }
 

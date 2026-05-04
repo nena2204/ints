@@ -72,4 +72,9 @@ public class VenueService : IVenueService
         var venueToDelete = await GetByIdNotNullAsync(id);
         return await _repository.DeleteAsync(venueToDelete);
     }
+
+    public async Task<Venue?> GetByNameAndCityAsync(string name, string city)
+    {
+        return await _repository.Get(selector: x => x, predicate: x => x.City == city && x.Name == name);
+    }
 }

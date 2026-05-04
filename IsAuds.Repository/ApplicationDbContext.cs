@@ -18,4 +18,5 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<SeatReservation> SeatReservations { get; set; }
     public DbSet<Ticket> Tickets { get; set; }
     public DbSet<EtlSyncLog> EtlSyncLogs { get; set; }
+    public DbSet<ApiClient> ApiClients { get; set; }
 }

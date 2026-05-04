@@ -1,3 +1,5 @@
+using IsAuds.Domain.Dto;
+
 namespace IsAuds.Web.Response;
 
 public record EventResponse(
@@ -8,5 +10,6 @@ public record EventResponse(
     DateTime EndDate,
     string? VenueName,
     string? VenueCity,
-    string? VenueCountry
+    string? VenueCountry,
+    EventWeatherDto? WeatherData
     );
