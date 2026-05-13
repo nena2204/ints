@@ -89,6 +89,16 @@ public class ReservationService : IReservationService
             predicate: x => x.Status == ReservationStatus.Pending && x.ReservedAt < date);
         return result.ToList();
     }
+    
+    public async Task<List<Reservation>> GetAllByEventIdAsync(Guid eventId)
+    {
+        var results = await _reservationRepository.GetAllAsync(
+            selector: x => x,
+            predicate: x => x.EventId == eventId,
+            include: x => x.Include(r => r.User)
+                .Include(r => r.Event));
+        return results.ToList();
+    }
 
     public async Task<Reservation> ExpireAsync(Reservation reservation)
     {

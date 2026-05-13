@@ -13,4 +13,6 @@ public interface IReservationService
     Task<Reservation> DeleteByIdAsync(Guid id);
     Task<List<Reservation>> GetAllByDateReservedSince(DateTime date);
     Task<Reservation> ExpireAsync(Reservation reservation);
+
+    Task<List<Reservation>> GetAllByEventIdAsync(Guid eventId);
 }

@@ -1,9 +1,11 @@
 using System.Text;
+using System.Threading.Channels;
 using System.Threading.RateLimiting;
 using EventsManagement.Web.Extensions;
 using EvolveDb;
 using IsAuds.Domain;
 using IsAuds.Domain.Configuration;
+using IsAuds.Domain.Dto.Email;
 using IsAuds.Domain.Models;
 using IsAuds.Repository;
 using IsAuds.Repository.Implementation;
@@ -100,6 +102,13 @@ builder.Services.AddHostedService<ReservationCleanupBackgroundService>();
 builder.Services.AddHostedService<LegacyDbEtlBackgroundService>();
 
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+builder.Services.AddScoped<IEmailService, SmptEmailService>();
+builder.Services.AddScoped<IExcelExportService, ExcelExportService>();
+builder.Services.AddSingleton<IEmailQueue, ChannelEmailQueue>();
+builder.Services.AddSingleton(Channel.CreateUnbounded<EmailMessage>());
+builder.Services.AddHostedService<EmailBackgroundService>();
+
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 
 builder.Services.AddQuartzHostedService();
 
