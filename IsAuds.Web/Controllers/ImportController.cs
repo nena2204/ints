@@ -1,4 +1,7 @@
 ﻿using ClosedXML.Excel;
+using EventsManagement.Domain.Enums;
+using IsAuds.Domain.Models;
+using IsAuds.Service.Interface;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IsAuds.Web.Controllers;
@@ -7,6 +10,68 @@ namespace IsAuds.Web.Controllers;
 [Route("api/[controller]")]
 public class ImportController : ControllerBase
 {
+    
+    private readonly IExcelImportService _importService;
+    private readonly IEventService _eventService;
+
+    public ImportController(IExcelImportService importService, IEventService eventService)
+    {
+        _importService = importService;
+        _eventService = eventService;
+    }
+
+    [HttpPost("events")]
+    public async Task<IActionResult> ImportEvents(IFormFile file)
+    {
+        if (file is null || file.Length == 0)
+        {
+            return BadRequest("No file uploaded");
+        }
+
+        var ext = Path.GetExtension(file.FileName).ToLower();
+        if (ext != ".xlsx")
+        {
+            return BadRequest("Only .xlsx supported");
+        }
+
+        if (file.Length > 5 * 1024 * 1024)
+            return BadRequest("File exceeds 5 MB");
+
+        using var stream = file.OpenReadStream();
+        var result = await _importService.ImportEventsAsync(stream);
+
+        if (result.HasErrors)
+        {
+            return Ok(new
+            {
+                success = false,
+                totalRows = result.TotalRows,
+                successCount = result.SuccessfulRecords.Count,
+                errorCount = result.Errors.Count,
+                errors = result.Errors
+            });
+        }
+
+        var events = result.SuccessfulRecords.Select(dto => new Event
+        {
+            Title = dto.Title,
+            Description = dto.Description,
+            StartDate = dto.StartDate,
+            EndDate = dto.EndDate,
+            VenueId = dto.VenueId,
+            Status = EventStatus.Draft
+        }).ToList();
+
+        await _eventService.AddRangeAsync(events);
+
+        return Ok(new
+        {
+            success = true,
+            totalRows = result.TotalRows,
+            createdCount = events.Count
+        });
+    }
+    
     [HttpGet("events/get-import-template")]
     public IActionResult GetImportTemplate()
     {

@@ -16,4 +16,5 @@ public interface IVenueService
     Task<Venue> DeleteByIdAsync(Guid id);
     
     Task<Venue?> GetByNameAndCityAsync(string name, string city);
+    Task<List<Venue>> GetAllByNamesInAsync(List<string> names);
 }

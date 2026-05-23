@@ -192,4 +192,9 @@ public class EventService : IEventService
         
         return await _repository.UpdateAsync(eventToUpdate);
     }
+
+    public async Task<ICollection<Event>> AddRangeAsync(List<Event> events)
+    {
+        return await _repository.InsertManyAsync(events);
+    }
 }

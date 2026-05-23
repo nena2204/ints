@@ -18,4 +18,5 @@ public interface IEventService
     Task<List<Event>> GetAllEventsAsyncWithEventPricingUsingInclude();
     public Task<Event> UploadImageById(Guid eventId, string fileName, string contentType, int size, byte[] data);
     public Task<Event> UpdateImagePathByIdAsync(Guid eventId, string path);
+    public Task<ICollection<Event>> AddRangeAsync(List<Event> dtos);
 }

@@ -77,4 +77,12 @@ public class VenueService : IVenueService
     {
         return await _repository.Get(selector: x => x, predicate: x => x.City == city && x.Name == name);
     }
+
+    public async Task<List<Venue>> GetAllByNamesInAsync(List<string> names)
+    {
+        var result = await _repository.GetAllAsync(
+            selector: x => x,
+            predicate: x => names.Contains(x.Name));
+        return result.ToList();
+    }
 }
